@@ -16,12 +16,18 @@
 </header>
 <main id="top">
   <section class="hero">
-    <div>
+    <div class="pitch">
+      <span class="status"></span>
       <h1 data-i18n="title"></h1>
       <p data-i18n="intro"></p>
-      <a class="btn big" href="#menu" data-i18n="order"></a>
+      <div class="cta"><a class="btn big pulse" href="#menu" data-i18n="order"></a><button class="btn big line" id="quick"></button></div>
+      <small id="perks"></small>
     </div>
-    <img src="images/hero.jpg" alt="Thaisty Crousty Curry Spicy">
+    <div class="plate">
+      <i class="steam"></i><i class="steam"></i><i class="steam"></i>
+      <img src="images/hero.jpg" alt="Thaisty Crousty Curry Spicy">
+      <span class="sticker"><span data-i18n="from"></span><b id="from"></b></span>
+    </div>
   </section>
   <section id="menu">
     <h2 data-i18n="choose"></h2>
@@ -33,18 +39,20 @@
     <div class="grid" id="grid"></div>
   </section>
   <section id="resto" class="visit">
-    <img src="images/shop.jpg" alt="Thaisty Crousty" loading="lazy">
-    <div>
+    <figure class="front"><img src="images/shop.jpg" alt="Thaisty Crousty" loading="lazy"><figcaption data-i18n="badge"></figcaption></figure>
+    <div class="info">
       <h2 data-i18n="opened"></h2>
+      <span id="status" class="status"></span>
       <p data-i18n="address"></p>
       <dl>
-        <dt data-i18n="monThu"></dt><dd dir="ltr">11:00 – 02:00</dd>
-        <dt data-i18n="fri"></dt><dd dir="ltr">18:00 – 03:00</dd>
-        <dt data-i18n="sat"></dt><dd dir="ltr">11:00 – 03:00</dd>
-        <dt data-i18n="sun"></dt><dd dir="ltr">11:00 – 02:00</dd>
+        <div data-days="1234"><dt data-i18n="monThu"></dt><dd dir="ltr">11:00 – 02:00</dd></div>
+        <div data-days="5"><dt data-i18n="fri"></dt><dd dir="ltr">18:00 – 03:00</dd></div>
+        <div data-days="6"><dt data-i18n="sat"></dt><dd dir="ltr">11:00 – 03:00</dd></div>
+        <div data-days="0"><dt data-i18n="sun"></dt><dd dir="ltr">11:00 – 02:00</dd></div>
       </dl>
-      <a class="btn" href="https://maps.app.goo.gl/k5MNfYXsYe2z38bQA" target="_blank" rel="noopener" data-i18n="directions"></a>
-      <a class="btn line" href="tel:+213563755788" dir="ltr">0563 75 57 88</a>
+      <div><a class="btn" href="https://maps.app.goo.gl/k5MNfYXsYe2z38bQA" target="_blank" rel="noopener" data-i18n="directions"></a>
+      <a class="btn line" href="tel:+213563755788" dir="ltr">0563 75 57 88</a></div>
+      <iframe id="map" title="Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=36.7597334,3.0256574&z=17&hl=fr&output=embed"></iframe>
     </div>
   </section>
 </main>

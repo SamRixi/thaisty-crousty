@@ -14,9 +14,10 @@ const PRIX = { b: 100, c: 100, h: 100, s: 100, p: 300 };
 
 const T = {
   fr: {
-    navMenu: 'Menu', navFind: 'Nous trouver', cart: 'Panier', title: 'Le crousty<br><em>version thaï</em>',
-    intro: 'Riz blanc, poulet croustillant, vos sauces, oignons frits et persil. À partir de 650 DA.',
-    order: 'Commander', choose: 'Choisissez votre bol', all: 'Tout', white: 'Sauce blanche', curry: 'Curry',
+    badge: 'Nouveau', open: 'Ouvert maintenant', closed: 'Fermé, ouvre à {h}:00',
+    navMenu: 'Menu', navFind: 'Nous trouver', cart: 'Panier', title: 'Chaud, croustillant<br><em>et coulant</em>',
+    intro: 'Riz blanc, poulet croustillant, vos sauces, oignons frits et persil.',
+    order: 'J’ai faim, je commande', from: 'Dès', until: 'jusqu’à', quick: 'Ajouter le Curry Spicy', choose: 'Choisissez votre bol', all: 'Tout', white: 'Sauce blanche', curry: 'Curry',
     opened: 'On vient d’ouvrir', address: 'Bd du 11 Décembre 1960, Val d’Hydra,<br>El Biar, Alger',
     monThu: 'Lundi à jeudi', fri: 'Vendredi', sat: 'Samedi', sun: 'Dimanche', directions: 'Itinéraire',
     footer: 'Thaisty Crousty, street food thaï', yourOrder: 'Votre commande', total: 'Total', mode: 'Mode',
@@ -29,9 +30,10 @@ const T = {
     x: { b: 'Sauce blanche en plus', c: 'Sauce curry en plus', h: 'Sauce piquante en plus', s: 'Sauce sucrée en plus', p: 'Poulet en plus' }
   },
   en: {
-    navMenu: 'Menu', navFind: 'Find us', cart: 'Cart', title: 'Crousty,<br><em>the Thai way</em>',
-    intro: 'White rice, crispy chicken, your sauces, fried onions and parsley. From 650 DA.',
-    order: 'Order now', choose: 'Choose your bowl', all: 'All', white: 'White sauce', curry: 'Curry',
+    badge: 'New', open: 'Open now', closed: 'Closed, opens at {h}:00',
+    navMenu: 'Menu', navFind: 'Find us', cart: 'Cart', title: 'Hot, crispy<br><em>&amp; dripping</em>',
+    intro: 'White rice, crispy chicken, your sauces, fried onions and parsley.',
+    order: 'I’m hungry, order', from: 'From', until: 'until', quick: 'Add Curry Spicy', choose: 'Choose your bowl', all: 'All', white: 'White sauce', curry: 'Curry',
     opened: 'Now open', address: 'Bd du 11 Décembre 1960, Val d’Hydra,<br>El Biar, Algiers',
     monThu: 'Monday to Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday', directions: 'Directions',
     footer: 'Thaisty Crousty, Thai street food', yourOrder: 'Your order', total: 'Total', mode: 'Order type',
@@ -44,9 +46,10 @@ const T = {
     x: { b: 'Extra white sauce', c: 'Extra curry sauce', h: 'Extra spicy sauce', s: 'Extra sweet sauce', p: 'Extra chicken' }
   },
   ar: {
-    navMenu: 'القائمة', navFind: 'موقعنا', cart: 'السلة', title: 'الكروستي<br><em>بنكهة تايلاندية</em>',
-    intro: 'أرز أبيض، دجاج مقرمش، صلصاتك المفضلة، بصل مقلي وبقدونس. ابتداءً من 650 دج.',
-    order: 'اطلب الآن', choose: 'اختر طبقك', all: 'الكل', white: 'الصلصة البيضاء', curry: 'الكاري',
+    badge: 'جديد', open: 'مفتوح الآن', closed: 'مغلق، يفتح على الساعة {h}:00',
+    navMenu: 'القائمة', navFind: 'موقعنا', cart: 'السلة', title: 'ساخن ومقرمش<br><em>وغارق بالصلصة</em>',
+    intro: 'أرز أبيض، دجاج مقرمش، صلصاتك المفضلة، بصل مقلي وبقدونس.',
+    order: 'جوعان؟ اطلب الآن', from: 'ابتداءً من', until: 'حتى', quick: 'أضف Curry Spicy', choose: 'اختر طبقك', all: 'الكل', white: 'الصلصة البيضاء', curry: 'الكاري',
     opened: 'افتتحنا حديثًا', address: 'شارع 11 ديسمبر 1960، فال حيدرة،<br>الأبيار، الجزائر العاصمة',
     monThu: 'الإثنين إلى الخميس', fri: 'الجمعة', sat: 'السبت', sun: 'الأحد', directions: 'الاتجاهات',
     footer: 'Thaisty Crousty، ستريت فود تاي', yourOrder: 'طلبك', total: 'المجموع', mode: 'طريقة الاستلام',
@@ -124,6 +127,28 @@ function render() {
     : `<li>${t.empty}</li>`;
 }
 
+// Horaires : 0 = dimanche, 26 = 2h du matin
+const HOURS = [[11,26],[11,26],[11,26],[11,26],[11,26],[18,27],[11,27]];
+function status() {
+  const now = new Date(Date.now() + 36e5); // heure d'Alger (UTC+1)
+  const d = now.getUTCDay(), h = now.getUTCHours() + now.getUTCMinutes() / 60, y = (d + 6) % 7;
+  const late = h + 24 < HOURS[y][1];
+  const open = late || h >= HOURS[d][0];
+  const end = (late ? HOURS[y][1] : HOURS[d][1]) - 24;
+  $$('.status').forEach(el => {
+    el.className = 'status' + (open ? '' : ' off');
+    el.textContent = open ? `${t.open} · ${t.until} ${String(end).padStart(2, '0')}:00` : t.closed.replace('{h}', HOURS[d][0]);
+  });
+  $$('[data-days]').forEach(r => r.classList.toggle('today', r.dataset.days.includes(late ? y : d)));
+}
+setInterval(status, 60000);
+
+function heroText() {
+  $('#from').textContent = da(Math.min(...MENU.map(x => x[2])));
+  $('#quick').textContent = `${t.quick} · ${da(MENU[5][2])}`;
+  $('#perks').textContent = [t.pickup, LIVRAISON && t.delivery, 'WhatsApp'].filter(Boolean).join(' · ');
+}
+
 function setLang(code) {
   if (!T[code]) code = 'fr';
   t = T[code];
@@ -133,6 +158,10 @@ function setLang(code) {
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === code));
   menu();
   render();
+  status();
+  heroText();
+  const map = $('#map'), url = map.src.replace(/hl=\w+/, 'hl=' + code);
+  if (url !== map.src) map.src = url;
   try { localStorage.setItem('lang', code); } catch {}
 }
 $$('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
@@ -167,6 +196,15 @@ $('#items').onclick = e => {
   render();
 };
 
+$('#quick').onclick = () => {
+  const found = cart.find(l => l.m === 5 && !l.ext.length);
+  if (found) found.q++;
+  else cart.push({ m: 5, ext: [], q: 1, pu: MENU[5][2] });
+  fly($('.plate img'));
+  render();
+  $('#quick').textContent = t.added;
+  setTimeout(heroText, 1200);
+};
 $('#openCart').onclick = () => $('#cart').showModal();
 $('#closeCart').onclick = () => $('#cart').close();
 

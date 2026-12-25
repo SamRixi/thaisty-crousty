@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thaisty Crousty</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;600;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top" dir="ltr">THAISTY<small>CROUSTY</small></a>
+  <nav><a href="#menu" data-i18n="navMenu"></a><a href="#resto" data-i18n="navFind"></a></nav>
+  <div class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button><button data-lang="ar" lang="ar">ع</button></div>
+  <button class="btn" id="openCart"><span data-i18n="cart"></span> <b id="count">0</b></button>
+</header>
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1 data-i18n="title"></h1>
+      <p data-i18n="intro"></p>
+      <a class="btn big" href="#menu" data-i18n="order"></a>
+    </div>
+    <img src="images/hero.jpg" alt="Thaisty Crousty Curry Spicy">
+  </section>
+  <section id="menu">
+    <h2 data-i18n="choose"></h2>
+    <div class="filters">
+      <button data-f="all" data-i18n="all" aria-pressed="true"></button>
+      <button data-f="blanche" data-i18n="white" aria-pressed="false"></button>
+      <button data-f="curry" data-i18n="curry" aria-pressed="false"></button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="resto" class="visit">
+    <img src="images/shop.jpg" alt="Thaisty Crousty" loading="lazy">
+    <div>
+      <h2 data-i18n="opened"></h2>
+      <p data-i18n="address"></p>
+      <dl>
+        <dt data-i18n="monThu"></dt><dd dir="ltr">11:00 – 02:00</dd>
+        <dt data-i18n="fri"></dt><dd dir="ltr">18:00 – 03:00</dd>
+        <dt data-i18n="sat"></dt><dd dir="ltr">11:00 – 03:00</dd>
+        <dt data-i18n="sun"></dt><dd dir="ltr">11:00 – 02:00</dd>
+      </dl>
+      <a class="btn" href="https://maps.app.goo.gl/k5MNfYXsYe2z38bQA" target="_blank" rel="noopener" data-i18n="directions"></a>
+      <a class="btn line" href="tel:+213563755788" dir="ltr">0563 75 57 88</a>
+    </div>
+  </section>
+</main>
+<footer data-i18n="footer"></footer>
+<dialog id="cart">
+  <div class="top"><h2 data-i18n="yourOrder"></h2><button id="closeCart" aria-label="✕">✕</button></div>
+  <ul id="items"></ul>
+  <p class="total"><span data-i18n="total"></span> <b id="total"></b></p>
+  <form id="order">
+    <label><span data-i18n="mode"></span><select name="mode"><option value="pickup" data-i18n="pickup"></option><option value="delivery" data-i18n="delivery"></option></select></label>
+    <label><span data-i18n="name"></span><input name="nom" required autocomplete="name"></label>
+    <label><span data-i18n="phone"></span><input name="tel" type="tel" dir="ltr" required pattern="0[0-9 ]{8,13}" placeholder="05 00 00 00 00" autocomplete="tel"></label>
+    <label id="addr" hidden><span data-i18n="addr"></span><input name="adresse" autocomplete="street-address"></label>
+    <label><span data-i18n="note"></span><textarea name="note" rows="2"></textarea></label>
+    <button class="btn big" data-i18n="send"></button>
+    <p id="msg" role="status"></p>
+  </form>
+</dialog>
+<script src="js/app.js"></script>
+</body>
+</html>

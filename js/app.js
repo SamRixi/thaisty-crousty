@@ -17,7 +17,7 @@ const T = {
     badge: 'Nouveau', open: 'Ouvert maintenant', closed: 'Fermé, ouvre à {h}:00',
     navMenu: 'Menu', navFind: 'Nous trouver', cart: 'Panier', title: 'Chaud, croustillant<br><em>et coulant</em>',
     intro: 'Riz blanc, poulet croustillant, vos sauces, oignons frits et persil.',
-    order: 'J’ai faim, je commande', from: 'Dès', until: 'jusqu’à', quick: 'Ajouter le Curry Spicy', choose: 'Choisissez votre bol', all: 'Tout', white: 'Sauce blanche', curry: 'Curry',
+    order: 'J’ai faim, je commande', from: 'Dès', until: 'jusqu’à', choose: 'Choisissez votre bol', all: 'Tout', white: 'Sauce blanche', curry: 'Curry',
     opened: 'On vient d’ouvrir', address: 'Bd du 11 Décembre 1960, Val d’Hydra,<br>El Biar, Alger',
     monThu: 'Lundi à jeudi', fri: 'Vendredi', sat: 'Samedi', sun: 'Dimanche', directions: 'Itinéraire',
     footer: 'Thaisty Crousty, street food thaï', yourOrder: 'Votre commande', total: 'Total', mode: 'Mode',
@@ -33,7 +33,7 @@ const T = {
     badge: 'New', open: 'Open now', closed: 'Closed, opens at {h}:00',
     navMenu: 'Menu', navFind: 'Find us', cart: 'Cart', title: 'Hot, crispy<br><em>&amp; dripping</em>',
     intro: 'White rice, crispy chicken, your sauces, fried onions and parsley.',
-    order: 'I’m hungry, order', from: 'From', until: 'until', quick: 'Add Curry Spicy', choose: 'Choose your bowl', all: 'All', white: 'White sauce', curry: 'Curry',
+    order: 'I’m hungry, order', from: 'From', until: 'until', choose: 'Choose your bowl', all: 'All', white: 'White sauce', curry: 'Curry',
     opened: 'Now open', address: 'Bd du 11 Décembre 1960, Val d’Hydra,<br>El Biar, Algiers',
     monThu: 'Monday to Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday', directions: 'Directions',
     footer: 'Thaisty Crousty, Thai street food', yourOrder: 'Your order', total: 'Total', mode: 'Order type',
@@ -49,7 +49,7 @@ const T = {
     badge: 'جديد', open: 'مفتوح الآن', closed: 'مغلق، يفتح على الساعة {h}:00',
     navMenu: 'القائمة', navFind: 'موقعنا', cart: 'السلة', title: 'ساخن ومقرمش<br><em>وغارق بالصلصة</em>',
     intro: 'أرز أبيض، دجاج مقرمش، صلصاتك المفضلة، بصل مقلي وبقدونس.',
-    order: 'جوعان؟ اطلب الآن', from: 'ابتداءً من', until: 'حتى', quick: 'أضف Curry Spicy', choose: 'اختر طبقك', all: 'الكل', white: 'الصلصة البيضاء', curry: 'الكاري',
+    order: 'جوعان؟ اطلب الآن', from: 'ابتداءً من', until: 'حتى', choose: 'اختر طبقك', all: 'الكل', white: 'الصلصة البيضاء', curry: 'الكاري',
     opened: 'افتتحنا حديثًا', address: 'شارع 11 ديسمبر 1960، فال حيدرة،<br>الأبيار، الجزائر العاصمة',
     monThu: 'الإثنين إلى الخميس', fri: 'الجمعة', sat: 'السبت', sun: 'الأحد', directions: 'الاتجاهات',
     footer: 'Thaisty Crousty، ستريت فود تاي', yourOrder: 'طلبك', total: 'المجموع', mode: 'طريقة الاستلام',
@@ -145,7 +145,6 @@ setInterval(status, 60000);
 
 function heroText() {
   $('#from').textContent = da(Math.min(...MENU.map(x => x[2])));
-  $('#quick').textContent = `${t.quick} · ${da(MENU[5][2])}`;
   $('#perks').textContent = [t.pickup, LIVRAISON && t.delivery, 'WhatsApp'].filter(Boolean).join(' · ');
 }
 
@@ -196,15 +195,6 @@ $('#items').onclick = e => {
   render();
 };
 
-$('#quick').onclick = () => {
-  const found = cart.find(l => l.m === 5 && !l.ext.length);
-  if (found) found.q++;
-  else cart.push({ m: 5, ext: [], q: 1, pu: MENU[5][2] });
-  fly($('.plate img'));
-  render();
-  $('#quick').textContent = t.added;
-  setTimeout(heroText, 1200);
-};
 $('#openCart').onclick = () => $('#cart').showModal();
 $('#closeCart').onclick = () => $('#cart').close();
 

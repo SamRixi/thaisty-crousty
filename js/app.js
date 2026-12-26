@@ -14,6 +14,7 @@ const PRIX = { b: 100, c: 100, h: 100, s: 100, p: 300 };
 
 const T = {
   fr: {
+    v3d: 'Voir en 3D', soonTitle: 'Bientôt disponible', soonText: 'La vue 3D et la réalité augmentée (AR) arrivent bientôt.', ok: 'OK',
     badge: 'Nouveau', open: 'Ouvert maintenant', closed: 'Fermé, ouvre à {h}:00',
     navMenu: 'Menu', navFind: 'Nous trouver', cart: 'Panier', title: 'Chaud, croustillant<br><em>et coulant</em>',
     intro: 'Riz blanc, poulet croustillant, vos sauces, oignons frits et persil.',
@@ -30,6 +31,7 @@ const T = {
     x: { b: 'Sauce blanche en plus', c: 'Sauce curry en plus', h: 'Sauce piquante en plus', s: 'Sauce sucrée en plus', p: 'Poulet en plus' }
   },
   en: {
+    v3d: 'View in 3D', soonTitle: 'Coming soon', soonText: 'The 3D view and augmented reality (AR) are coming soon.', ok: 'OK',
     badge: 'New', open: 'Open now', closed: 'Closed, opens at {h}:00',
     navMenu: 'Menu', navFind: 'Find us', cart: 'Cart', title: 'Hot, crispy<br><em>&amp; dripping</em>',
     intro: 'White rice, crispy chicken, your sauces, fried onions and parsley.',
@@ -46,6 +48,7 @@ const T = {
     x: { b: 'Extra white sauce', c: 'Extra curry sauce', h: 'Extra spicy sauce', s: 'Extra sweet sauce', p: 'Extra chicken' }
   },
   ar: {
+    v3d: 'عرض ثلاثي الأبعاد', soonTitle: 'قريبًا', soonText: 'العرض ثلاثي الأبعاد والواقع المعزز (AR) سيتوفران قريبًا.', ok: 'حسنًا',
     badge: 'جديد', open: 'مفتوح الآن', closed: 'مغلق، يفتح على الساعة {h}:00',
     navMenu: 'القائمة', navFind: 'موقعنا', cart: 'السلة', title: 'ساخن ومقرمش<br><em>وغارق بالصلصة</em>',
     intro: 'أرز أبيض، دجاج مقرمش، صلصاتك المفضلة، بصل مقلي وبقدونس.',
@@ -103,6 +106,7 @@ function menu() {
   $('#grid').innerHTML = MENU.map(([img, nom, prix, s], i) => `
   <article class="card" data-type="${s.includes('c') ? 'curry' : 'blanche'}">
     <img src="images/${img}.jpg" alt="${nom}" loading="lazy">
+    <button class="v3d" type="button">⬡ ${t.v3d}</button>
     <div>
       <h3><span dir="ltr">${nom}</span><b>${da(prix)}</b></h3>
       <p>${[t.start, ...[...s].map(k => t.s[k]), t.end].join(t.sep)}</p>
@@ -167,6 +171,7 @@ $$('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
 $$('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; applyFilter(); });
 
 $('#grid').onclick = e => {
+  if (e.target.closest('.v3d')) return $('#soon').showModal();
   const btn = e.target.closest('[data-add]');
   if (!btn) return;
   const m = +btn.dataset.add;
